@@ -1,42 +1,69 @@
 # launchkite.in
 
-The Launchkite website: a static site hosted on GitHub Pages.
+The website for **Launchkite**, a product and growth studio run by Swathi Unni.
+Live at **https://launchkite.in** (hosted on GitHub Pages from the `main` branch).
 
-## Stack
+> **Not open source.** This repository is public only so the site can be published.
+> All content is © Launchkite, all rights reserved. See [LICENSE](LICENSE).
 
-- Plain HTML, CSS and JavaScript. No framework, no build step, no npm packages.
-- Fonts: Open Sans from Google Fonts.
-- Enquiry form: [Web3Forms](https://web3forms.com), which sends answers to hello@launchkite.in. The access key in `js/site.js` is public by design.
-- Booking: Google Calendar appointment page (linked from the thank-you screen).
-- Hosting: GitHub Pages, served from the `main` branch root. The domain is at Hostinger; email (Zoho) DNS records are separate and must not be changed.
+---
+
+## At a glance
+
+| | |
+|---|---|
+| What it is | One static web page with full-screen sub-pages for the booking form, privacy policy and terms |
+| Built with | Plain HTML, CSS and JavaScript. No framework, no build step, no npm packages |
+| Hosting | GitHub Pages, branch `main`, folder `/` (root) |
+| Domain | launchkite.in, registered at Hostinger (DNS stays there) |
+| Email | Zoho Mail. Its DNS records are separate: never change them when editing website records |
+| Enquiry form | [Web3Forms](https://web3forms.com) sends answers to hello@launchkite.in |
+| Call booking | Google Calendar appointment page, shown after the form is sent |
+| Backend / database | None |
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page: all sections, plus the booking form, privacy policy and terms (full-screen pages opened by `#book`, `#privacy`, `#terms`) |
-| `css/site.css` | All styles (light and dark theme) |
-| `js/theme.js` | Sets the saved light/dark theme before the page paints |
-| `js/site.js` | Hero kite, scroll animations, rocket frames, service carousels, FAQ, form, full-screen pages |
+| `index.html` | The page and all its sections. `#book` opens the booking form, `#privacy` the privacy policy, `#terms` the terms of use |
+| `css/site.css` | All styles, light and dark theme |
+| `js/theme.js` | Applies the saved light/dark theme before the page paints |
+| `js/site.js` | Hero kite, scroll effects, rocket animation, service carousels, FAQ, booking form, full-screen pages |
 | `kite.jpg`, `kite-light.png` | Hero kite (dark / light theme) |
 | `rocket-hd/`, `rocket-lt/` | 94 frames each for the scroll-driven rocket (dark / light theme) |
-| `work/` | Service tiles: images, videos and video posters |
+| `work/` | Service examples: images, videos and video posters |
 | `swathi.jpg` | About photo |
-| `og.jpg` | Link preview image (1200×630) |
-| `404.html`, `robots.txt`, `sitemap.xml`, `CNAME`, `.nojekyll` | GitHub Pages housekeeping |
+| `og.jpg` | Link preview image for WhatsApp, LinkedIn etc. (1200×630) |
+| `404.html` | "Page not found" page |
+| `CNAME` | Tells GitHub Pages to serve the site on launchkite.in |
+| `.nojekyll`, `robots.txt`, `sitemap.xml` | GitHub Pages and search engine housekeeping |
+| `LICENSE` | All rights reserved notice |
 
-## Making changes
+## How changes go live
 
-1. Work on a branch, open a pull request, and merge into `main`. Merging to `main` puts the change live in a minute or two.
-2. Preview locally: `python3 -m http.server 8000` in the repo folder, then open http://localhost:8000. (The form only sends from launchkite.in.)
-3. When you replace an image, video, `css/site.css` or `js/site.js` under the same name, bump its `?v=` number in `index.html` so phones don't keep the cached copy.
-4. Check phones too (360×640, 390×844) and both themes.
+`main` is protected: nothing reaches it without a pull request.
+
+1. Make changes on a new branch (for example `update-faq`).
+2. Open a pull request into `main` and review the changes.
+3. Merge the pull request. GitHub Pages publishes it in a minute or two.
+
+**Before merging, check:**
+- The page locally: run `python3 -m http.server 8000` in this folder and open http://localhost:8000.
+  (The form only sends from launchkite.in.)
+- A phone size (360×640 and 390×844) and both light and dark theme.
+- If you replaced an image, video, `css/site.css` or `js/site.js` under the same name, bump its `?v=` number in `index.html`, so phones don't keep showing the old copy.
 
 ## Security
 
-- No server, database or admin panel. The site is static files only.
-- A Content Security Policy in `index.html` allows only this site's own files, Google Fonts and the Web3Forms API. If you add a new outside service (analytics, a chat widget, an embed), add its host to the policy or it will be blocked.
-- Keep scripts in `js/` files. Inline `<script>` blocks and `onclick=` attributes are blocked by the policy.
-- Never commit passwords, tokens or private data. This repository is public.
+- The site is static files only: no server, database, login or admin panel to attack.
+- A Content Security Policy at the top of `index.html` allows only this site's own files, Google Fonts and the Web3Forms API.
+  If you add an outside service (analytics, chat widget, video embed), add its address to the policy or the browser will block it.
+- Keep all scripts in `js/` files. Inline `<script>` blocks and `onclick=` attributes are blocked by the policy.
+- The Web3Forms access key in `js/site.js` is meant to be public. It can only send enquiries to hello@launchkite.in.
+- **This repository is public: never commit passwords, tokens, client files or private notes.**
 - Keep 2-step verification on for GitHub, Hostinger, Zoho, Google and Web3Forms.
-- In GitHub: verify launchkite.in under Settings → Pages (prevents domain takeover), enforce HTTPS, and protect the `main` branch.
+- GitHub settings: launchkite.in verified under Settings → Pages, HTTPS enforced, `main` branch protected.
+
+## Contact
+
+hello@launchkite.in · [Instagram](https://www.instagram.com/launchkite/) · [LinkedIn](https://www.linkedin.com/company/launchkite/)
