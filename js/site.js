@@ -19,10 +19,8 @@
   const N = 7;
   const ease = t => t * t * (3 - 2 * t);
 
-  const prog = () => {
-    const r = hero.getBoundingClientRect();
-    return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-  };
+  /* still hero (7 Dec): no scroll-driven fly-in, so progress stays at 0 */
+  const prog = () => 0;
 
   const hEl = document.getElementById('h'); let hShift = 0;
   const PROT = -20; /* phone kite tilt: top points left, as in the logo (position stays to the right of the i) */
@@ -39,7 +37,7 @@
       const tgl = hEl.querySelector('.tgl'); tgl.style.fontSize = '';
       const y0 = Math.max(86, innerHeight * 0.10), need = 134 * 0.98 + 14;
       const rg = document.createRange(); rg.selectNodeContents(bwEl);
-      const top = () => rg.getBoundingClientRect().top - ty(hEl) - ty(txt);
+      const top = () => rg.getBoundingClientRect().top + scrollY - ty(hEl) - ty(txt);
       let fs = parseFloat(getComputedStyle(bwEl).fontSize), f0 = fs;
       const tg0 = parseFloat(getComputedStyle(tgl).fontSize);
       while (fs > 84 && top() - y0 < need) { fs -= 2; bwEl.style.fontSize = fs + 'px'; tgl.style.fontSize = (tg0 * fs / f0) + 'px'; }
@@ -53,7 +51,7 @@
        on short, wide screens it shrinks, and if there is still no room it sits to the right of the headline */
     let x0 = phone ? W * 0.56 : W * 0.66, y0 = phone ? 78 : Math.max(86, H * 0.10);
     const rg = document.createRange(); rg.selectNodeContents(hEl.querySelector('.l'));
-    const hr = rg.getBoundingClientRect(), hTop = hr.top + hShift;
+    const hr = rg.getBoundingClientRect(), hTop = hr.top + scrollY + hShift;
     /* where the kite's coral tail ends, as a share of the picture's height */
     if (phone) {
       /* phones: a smaller kite at the upper right, its tail well above the headline, so the dots read as a clean string */
@@ -63,7 +61,7 @@
          so a long dotted string climbs to the kite's lower-left edge */
       const bH = baseW * ar0, ra = PROT * Math.PI / 180;
       const fs1 = parseFloat(getComputedStyle(iEl).fontSize), ir1 = iEl.getBoundingClientRect();
-      const dX = ir1.left + ir1.width / 2, dY = document.getElementById('ib').getBoundingClientRect().top + hShift - 0.68 * fs1;
+      const dX = ir1.left + ir1.width / 2, dY = (document.getElementById('ib').getBoundingClientRect().top + scrollY) + hShift - 0.68 * fs1;
       const lx = (0.33 - 0.5) * baseW, ly = (0.58 - 0.5) * bH;
       const rx = lx * Math.cos(ra) - ly * Math.sin(ra), ry = lx * Math.sin(ra) + ly * Math.cos(ra);
       let cx = dX + Math.max(46, W * 0.13) - rx, cy = dY - Math.max(120, H * 0.18) - ry;
@@ -73,13 +71,13 @@
     if (!phone) {
       const room = hTop - 14 - y0;
       if (room / 0.98 >= 130) baseW = Math.min(baseW, room / 0.98);
-      else if ((document.getElementById('ib').getBoundingClientRect().top + hShift - 0.76 * parseFloat(getComputedStyle(iEl).fontSize) - 12 - y0) / 0.9 >= 70) {
+      else if (((document.getElementById('ib').getBoundingClientRect().top + scrollY) + hShift - 0.76 * parseFloat(getComputedStyle(iEl).fontSize) - 12 - y0) / 0.9 >= 70) {
         /* mid-height windows: a smaller kite still fits above the letters (measured to the tops of the letters, not the line box);
            place it so the string climbs from the dot of the i at a steep angle (as in the logo), instead of running flat over the letters */
-        baseW = Math.min(baseW, (document.getElementById('ib').getBoundingClientRect().top + hShift - 0.76 * parseFloat(getComputedStyle(iEl).fontSize) - 12 - y0) / 0.9);
+        baseW = Math.min(baseW, ((document.getElementById('ib').getBoundingClientRect().top + scrollY) + hShift - 0.76 * parseFloat(getComputedStyle(iEl).fontSize) - 12 - y0) / 0.9);
         const ar1 = kite.naturalWidth ? kite.naturalHeight / kite.naturalWidth : 1;
         const fs1 = parseFloat(getComputedStyle(iEl).fontSize), ir1 = iEl.getBoundingClientRect();
-        const dotX = ir1.left + ir1.width / 2, dotY = document.getElementById('ib').getBoundingClientRect().top + hShift - 0.68 * fs1;
+        const dotX = ir1.left + ir1.width / 2, dotY = (document.getElementById('ib').getBoundingClientRect().top + scrollY) + hShift - 0.68 * fs1;
         const joinY = y0 + 0.56 * baseW * ar1;
         x0 = Math.min(W - baseW - 24, dotX + 1.25 * Math.max(40, dotY - joinY) - 0.34 * baseW);
       }
@@ -89,7 +87,7 @@
         const nb = document.querySelector('nav').getBoundingClientRect();
         const ar1 = kite.naturalWidth ? kite.naturalHeight / kite.naturalWidth : 1;
         const fs1 = parseFloat(getComputedStyle(iEl).fontSize);
-        const dotY = document.getElementById('ib').getBoundingClientRect().top + hShift - 0.68 * fs1;
+        const dotY = (document.getElementById('ib').getBoundingClientRect().top + scrollY) + hShift - 0.68 * fs1;
         baseW = Math.min(baseW, Math.max(100, H * 0.2));
         let kx = Math.max(hr.right + 16, nb.right + 14);
         if (kx + baseW > W - 16) kx = Math.min(W - baseW - 16, Math.max(x0, hr.right + 12));
@@ -130,7 +128,7 @@
 
     /* dots: from the dot of the "ı" in the brand name (launchkite) to the kite's lower-left edge; they fade as the kite leaves */
     /* the first dot sits exactly where the dot of a real "i" would be: Open Sans Bold puts it 0.68em above the baseline, 0.15em wide */
-    const ir = iEl.getBoundingClientRect(), bl = document.getElementById('ib').getBoundingClientRect().top;
+    const ir = iEl.getBoundingClientRect(), bl = (document.getElementById('ib').getBoundingClientRect().top + scrollY);
     const wfs = parseFloat(getComputedStyle(iEl).fontSize);
     const sx = ir.left + ir.width * 0.5, sy = bl - 0.68 * wfs;
     /* the string meets the kite's lower-left edge, as in the logo */
@@ -154,7 +152,7 @@
     }
     dots.innerHTML = out;
     dots.style.opacity = Math.max(0, 1 - q * 5);
-    hint.style.opacity = p > 0.04 ? 0 : 1;
+    hint.style.opacity = scrollY > 30 ? 0 : 1;
   };
 
   /* logo: dots from the "i" in kite to a small patang, as in the brand mark */
@@ -203,7 +201,6 @@
   try { Object.assign(S, JSON.parse(localStorage.getItem('lk-silk') || '{}')); } catch (e) {}
   const drawAir = t => {
     const p = prog();
-    if (p >= 1 && hero.getBoundingClientRect().bottom < 0) return;
     ax.globalCompositeOperation = 'source-over';
     ax.clearRect(0, 0, AW, AH);
     const g = ax.createLinearGradient(0, 0, AW, AH);
@@ -231,7 +228,7 @@
     ax.globalAlpha = 1;
     /* keep the text calm: the headline on desktop, the whole text block on phones */
     const ph = AW < 600, h = document.getElementById(ph ? 'tx' : 'h').getBoundingClientRect();
-    const cx = h.left + h.width / 2, cy = h.top + h.height * (ph ? 0.5 : 0.6);
+    const cx = h.left + h.width / 2, cy = h.top + scrollY + h.height * (ph ? 0.5 : 0.6);
     const r = ph ? Math.max(h.width, h.height) * 0.62 : Math.max(h.width, 300) * 0.6;
     const m = ax.createRadialGradient(cx, cy, r * 0.15, cx, cy, r);
     m.addColorStop(0, 'rgba(0,0,0,' + (ph ? Math.min(1, S.fade + 0.25) : S.fade) + ')'); m.addColorStop(1, 'rgba(0,0,0,0)');
@@ -600,14 +597,13 @@
   addEventListener('scroll', () => requestAnimationFrame(endFx), { passive: true });
   addEventListener('resize', endFx); endFx();
 
-  sizeAir(); addEventListener('resize', sizeAir);
-  let lastT = 0;
-  const airLoop = t => { if (t - lastT > 33) { drawAir(t); lastT = t; } requestAnimationFrame(airLoop); };
-  if (reduce) { drawAir(0); addEventListener('scroll', () => drawAir(0), { passive: true }); } else requestAnimationFrame(airLoop);
+  /* the ribbon is drawn once, and again only when the window or theme changes */
+  const paintAir = () => { sizeAir(); drawAir(0); };
+  paintAir(); addEventListener('resize', paintAir);
+  addEventListener('scroll', () => { hint.style.opacity = scrollY > 30 ? 0 : 1; }, { passive: true });
 
-  addEventListener('scroll', () => requestAnimationFrame(layout), { passive: true });
   addEventListener('resize', () => { fitName(); layout(); });
-  const go = () => { drawLogo(); fitName(); layout(); };
+  const go = () => { drawLogo(); fitName(); layout(); paintAir(); setTimeout(paintAir, 1200); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
   kite.addEventListener('load', layout);
   go(); opening();
