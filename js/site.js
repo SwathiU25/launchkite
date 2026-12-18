@@ -579,6 +579,7 @@
       if (!r.ok || j.success === false) throw new Error('send failed');
       const nm = val('name').split(/\s+/)[0];
       document.getElementById('lfkt').textContent = 'Thanks' + (nm ? ', ' + nm : '') + '! Your details are with us.';
+      if (window.fbq) fbq('track', 'Lead'); /* Meta Pixel: a booking form was sent */
       lf.hidden = true; lfok.hidden = false; bk.scrollTop = 0; lfok.focus();
     } catch (e) {
       showErr('Sorry, that didn\'t go through. Please try again, or write to <a href="mailto:hello@launchkite.in">hello@launchkite.in</a> or <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp us</a>.');
